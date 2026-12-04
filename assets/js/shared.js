@@ -208,6 +208,9 @@ window.EMOS = (function () {
     return Promise.all([pubsPromise, sympPromise]).then(([{ pubs, meta }, symposiaData]) => {
       const publications = pubs.filter(p => p && p.title && Array.isArray(p.authors));
       publications.forEach(p => {
+        // Use Carmen's preferred name, including after OpenAlex refreshes.
+        p.authors = p.authors.map(a => memberOfAuthor(a) === 'carmen-cabrera'
+          ? memberById['carmen-cabrera'].name : a);
         const explicit = (p.members || []).map(x => memberById[x] ? x : memberOfAuthor(x)).filter(Boolean);
         p.members = [...new Set([...p.authors.map(memberOfAuthor).filter(Boolean), ...explicit])];
       });
