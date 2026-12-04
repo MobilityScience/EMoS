@@ -6,6 +6,7 @@
       {
         "id": "Member slug matching assets/js/data.js (e.g. 'elsa-arcaute')",
         "name": "Display name",
+        "publicationName": "Optional preferred author name in generated publications",
         "openalexId": "Canonical OpenAlex Author ID (A...)",
         "institutions": "string[] — institution IDs matching assets/js/data.js",
         "aliases": "Optional string[] of alternate author name variants"
@@ -18,7 +19,7 @@
     { "id": "ciro-beneduce", "name": "Ciro Beneduce", "openalexId": "A5099035918", "institutions": ["fbk"] },
     { "id": "federico-botta", "name": "Federico Botta", "openalexId": "A5069884826", "institutions": ["exeter"] },
     { "id": "matteo-bruno", "name": "Matteo Bruno", "openalexId": "A5034911892", "institutions": ["sony"] },
-    { "id": "carmen-cabrera", "name": "Carmen Cabrera", "openalexId": "A5003676926", "institutions": ["liverpool"], "aliases": ["Carmen Cabrera-Arnau"] },
+    { "id": "carmen-cabrera", "name": "Carmen Cabrera", "publicationName": "Carmen Cabrera", "openalexId": "A5003676926", "institutions": ["liverpool"], "aliases": ["Carmen Cabrera-Arnau"] },
     { "id": "alessia-calafiore", "name": "Alessia Calafiore", "openalexId": "A5086354252", "institutions": ["edinburgh"] },
     { "id": "antonio-desiderio", "name": "Antonio Desiderio", "openalexId": "A5045033500", "institutions": ["isi"] },
     { "id": "riccardo-di-clemente", "name": "Riccardo Di Clemente", "openalexId": "A5091533231", "institutions": ["nul", "isi"] },
