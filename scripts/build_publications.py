@@ -151,10 +151,13 @@ def build_publications(raw_works, members_cfg):
         matched_members = []
         for a in w.get("authorships", []):
             au = a.get("author") or {}
+            aid = (au.get("id") or "").split("/")[-1]
             dn = (au.get("display_name") or a.get("raw_author_name") or "").strip()
+            member = aid_to_member.get(aid)
+            if member and member.get("publicationName"):
+                dn = member["publicationName"]
             if dn:
                 authors.append(dn)
-            aid = (au.get("id") or "").split("/")[-1]
             if aid in aid_to_member and aid_to_member[aid]["id"] not in matched_members:
                 matched_members.append(aid_to_member[aid]["id"])
 
