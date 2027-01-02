@@ -49,7 +49,7 @@ MOBILITY_TOPICS = {
 TOPIC_PATTERNS = {
     "Human Mobility": [
         r"\bhuman mobility\b", r"\burban mobility\b", r"\bpopulation mobility\b", r"\bmobility\b",
-        r"\btrajector(?:y|ies)\b", r"\bcommut(?:e|ing|ers?)\b", r"\borigin[- ]destination\b",
+        r"\bcommut(?:e|ing|ers?)\b", r"\borigin[- ]destination\b",
         r"\bnext[- ]location\b", r"\bpedestrian\b", r"\bactive travel\b", r"\bcycling\b",
         r"\bmigration flows?\b", r"\binternal migration\b", r"\bmobile phone data\b",
         r"\bmovement predictability\b", r"\bmovement ecology\b",
@@ -75,6 +75,10 @@ TOPIC_PATTERNS = {
         r"\b(?:llm|large language model|recommender|machine learning|sensors?)\b.*\b(?:urban|mobility|city|cities|traffic|navigation|location-based|air quality)\b",
     ],
 }
+
+# "Trajectory" is also common outside mobility (search, career, growth trajectories), so it tags
+# Human Mobility only when it is in the title or the work already matches another mobility topic.
+TRAJECTORY_PATTERN = r"\btrajector(?:y|ies)\b"
 
 EPIDEMIC_PATTERNS = [
     r"\bepidemic\b", r"\bpandemic\b", r"\bcontagion\b", r"\bdisease spreading\b",
@@ -119,6 +123,9 @@ def classify_work(work):
     for cat, patterns in TOPIC_PATTERNS.items():
         if any(re.search(p, text) for p in patterns):
             tags.add(cat)
+
+    if re.search(TRAJECTORY_PATTERN, title_l) or (tags and re.search(TRAJECTORY_PATTERN, abstract_l)):
+        tags.add("Human Mobility")
 
     # Tag Epidemics & Resilience only when both epidemic focus AND mobility/urban focus hold
     has_epi_topic = any("Epidemiology" in t or "COVID-19" in t for t in oa_topics)
