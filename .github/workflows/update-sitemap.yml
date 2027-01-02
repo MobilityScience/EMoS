@@ -15,6 +15,7 @@ on:
       - 'assets/js/publications.js'
       - 'assets/js/symposia.js'
       - 'scripts/build_sitemap.py'
+      - 'scripts/build_static.py'
   workflow_dispatch:
 
 permissions:
@@ -35,16 +36,17 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Generate sitemap.xml
-        run: python3 scripts/build_sitemap.py --output sitemap.xml
+      - name: Regenerate static page fallbacks and sitemap.xml
+        run: |
+          python3 scripts/build_static.py
+          python3 scripts/build_sitemap.py --output sitemap.xml
 
       - name: Open Pull Request if sitemap.xml changed
         uses: peter-evans/create-pull-request@v7
-        continue-on-error: true
         with:
-          commit-message: "chore(seo): update sitemap.xml"
+          commit-message: "chore(seo): update static page fallbacks and sitemap.xml"
           branch: bot/update-sitemap
-          title: "Automated sitemap.xml update"
+          title: "Automated static fallbacks and sitemap.xml update"
           body: |
-            Automated regeneration of `sitemap.xml` via `scripts/build_sitemap.py` after page or dataset updates.
+            Automated regeneration of the static HTML fallbacks (`scripts/build_static.py`) and `sitemap.xml` (`scripts/build_sitemap.py`) after page or dataset updates.
           delete-branch: true

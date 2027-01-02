@@ -48,7 +48,8 @@ No bundler, Node.js runtime, or build step is required in production. All pages 
 | `scripts/members_openalex.json` | Verified OpenAlex Author IDs mapped to member IDs. |
 | `scripts/build_publications.py` | Python 3 stdlib-only script that queries OpenAlex, filters mobility papers, and writes `publications.json`. |
 | `scripts/build_sitemap.py` | Generates `sitemap.xml` using Git commit timestamps for `<lastmod>`. |
-| `.github/workflows/` | Automated monthly OpenAlex refresh (`update-publications.yml`) and sitemap sync (`update-sitemap.yml`). |
+| `scripts/build_static.py` | Writes plain-HTML copies of the JS-rendered content (members, publications, symposia, KPI counters, member JSON-LD) into the pages, so crawlers that do not run JavaScript can read them. |
+| `.github/workflows/` | Automated monthly OpenAlex refresh (`update-publications.yml`) and static fallback + sitemap sync (`update-sitemap.yml`). |
 | `robots.txt` & `sitemap.xml` | Search engine directives and indexed URL list for GitHub Pages. |
 
 ---
@@ -109,7 +110,19 @@ On GitHub, [`.github/workflows/update-publications.yml`](.github/workflows/updat
 2. Save a `16:9` group photo in `assets/photos/symposia/`.
 3. For past editions, place the static site files under `symposia/<year-city>/` (automatically whitelisted for `symposium-archive.html?edition=<id>`).
 
-### 5. Regenerate `sitemap.xml`
+### 5. Regenerate the static fallbacks
+
+Members, publications, symposia and the home counters are rendered by JavaScript. Search engines and LLM crawlers that do not run JavaScript read a plain-HTML copy written into the pages between `<!-- static:begin … -->` and `<!-- static:end … -->` markers (never edit inside them by hand). After editing `assets/js/data.js`, `publications.json` or `symposia.json`, run:
+
+```bash
+python3 scripts/build_static.py
+# Check only (exit 1 if the pages are stale):
+python3 scripts/build_static.py --check
+```
+
+If you forget, [`.github/workflows/update-sitemap.yml`](.github/workflows/update-sitemap.yml) regenerates them after the merge on `main` and opens a Pull Request.
+
+### 6. Regenerate `sitemap.xml`
 Run after adding pages or updating datasets (also automated on `main` via [`.github/workflows/update-sitemap.yml`](.github/workflows/update-sitemap.yml)):
 
 ```bash

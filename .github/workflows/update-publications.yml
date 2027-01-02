@@ -29,15 +29,16 @@ jobs:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: |
           python3 scripts/build_publications.py --output publications.json
+          python3 scripts/build_static.py
           python3 scripts/build_sitemap.py --output sitemap.xml
 
       - name: Open Pull Request if publications.json changed
         uses: peter-evans/create-pull-request@v7
-        continue-on-error: true
         with:
-          commit-message: "data: refresh publications.json and sitemap.xml from OpenAlex"
+          commit-message: "data: refresh publications.json, static page fallbacks and sitemap.xml from OpenAlex"
           branch: bot/update-publications
           title: "Monthly OpenAlex publications update"
           body: |
             Automated refresh of `publications.json` via `scripts/build_publications.py` using verified member OpenAlex IDs and Mobility Science topic filters.
+            The static HTML fallbacks (`scripts/build_static.py`) and `sitemap.xml` are regenerated in the same PR.
           delete-branch: true
